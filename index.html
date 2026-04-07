@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Threat Detection</title>
+</head>
+<body style="text-align:center; margin-top:80px; font-family:Arial;">
+
+    <h1>Cyber Threat Detection System</h1>
+
+    <h3>Enter Input Values</h3>
+
+    <input type="number" id="f1" placeholder="Feature 1"><br><br>
+    <input type="number" id="f2" placeholder="Feature 2"><br><br>
+    <input type="number" id="f3" placeholder="Feature 3"><br><br>
+
+    <button onclick="runModel()">Run Model</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        async function runModel() {
+            let f1 = document.getElementById("f1").value;
+            let f2 = document.getElementById("f2").value;
+            let f3 = document.getElementById("f3").value;
+
+            const response = await fetch(`/api/predict?f1=${f1}&f2=${f2}&f3=${f3}`);
+            const data = await response.json();
+
+            document.getElementById("result").innerHTML =
+                "Prediction: " + data.result;
+        }
+    </script>
+
+</body>
+</html>
